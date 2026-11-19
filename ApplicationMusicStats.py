@@ -5,6 +5,8 @@ from tkinter import filedialog
 import customtkinter as ctk
 import matplotlib.pyplot as plt
 
+from PageHabitudes import PageHabitudes
+from AnalyseurHabitudes import AnalyseurHabitudes
 from GestionnaireCSV import GestionnaireCSV
 from AnalyseurStatistique import AnalyseurStatistique
 from GestionnaireGraphique import GestionnaireGraphiques
@@ -44,6 +46,8 @@ class ApplicationMusicStats(ctk.CTk):
         # Enregistre l'analyseur statistique pour permettre
         # aux pages d'utiliser les résultats de ses calculs.
         self.analyseur = None
+
+        self.analyseur_habitudes = None
 
         # Enregistre le gestionnaire de graphiques pour
         # permettre aux pages d'afficher des graphiques.
@@ -102,7 +106,7 @@ class ApplicationMusicStats(ctk.CTk):
         self.titre = ctk.CTkLabel(self.menu, text="MusicStats", font=("Arial", 26, "bold"))
         self.titre.pack(pady=30)
 
-        #Crée les 3 boutons de navigation.
+        #Crée les 4 boutons de navigation.
         self.bouton_dashboard = ctk.CTkButton(self.menu, text="Tableau de bord", command=self.afficher_dashboard)
         self.bouton_dashboard.pack(pady=10, padx=15, fill="x")
 
@@ -112,10 +116,14 @@ class ApplicationMusicStats(ctk.CTk):
         self.bouton_previsions = ctk.CTkButton(self.menu, text="Prévisions", command=self.afficher_previsions)
         self.bouton_previsions.pack(pady=10, padx=15, fill="x")
 
+        self.bouton_habitudes = ctk.CTkButton(self.menu, text="Habitudes", command=self.afficher_habitudes)
+        self.bouton_habitudes.pack(pady=10, padx=15, fill="x")
+
         #Associe chaque nom de page à son bouton.
         self.boutons = {"dashboard": self.bouton_dashboard,
                         "profils": self.bouton_profils,
-                        "previsions": self.bouton_previsions}
+                        "previsions": self.bouton_previsions,
+                        "habitudes": self.bouton_habitudes}
 
         #Conserve la couleur normale des boutons pour pouvoir la remettre.
         self.couleur_bouton = self.bouton_dashboard.cget("fg_color")
@@ -184,6 +192,9 @@ class ApplicationMusicStats(ctk.CTk):
         self.collection = collection
         self.analyseur = AnalyseurStatistique(self.collection)
         self.graphiques = GestionnaireGraphiques(self.analyseur)
+
+        self.analyseur_habitudes = AnalyseurHabitudes(self.collection)
+
         #PagePrevision crée encore sa propre prévision : cet objet est
         #gardé ici pour quand la page pourra le recevoir.
         self.prevision = PrevisionPopularite()
@@ -198,6 +209,7 @@ class ApplicationMusicStats(ctk.CTk):
         self.pages["dashboard"] = PageTableauDeBord(self.contenu, self.collection, self.analyseur, self.graphiques)
         self.pages["profils"] = PageProfils(self.contenu, self.collection, self.analyseur, self.graphiques)
         self.pages["previsions"] = PagePrevision(self.contenu, self.collection)
+        self.pages["habitudes"] = PageHabitudes(self.contenu, self.analyseur_habitudes)
 
         #Place les pages dans la meme case puis les cache.
         for page in self.pages.values():
@@ -256,6 +268,10 @@ class ApplicationMusicStats(ctk.CTk):
     #Affiche la page des prévisions.
     def afficher_previsions(self):
         self.afficher_page("previsions")
+
+    #Affiche la page des habitudes d'écoute.
+    def afficher_habitudes(self):
+        self.afficher_page("habitudes")
 
     #Ferme les graphiques Matplotlib encore ouverts puis la fenetre.
     def quitter(self):

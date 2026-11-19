@@ -1,6 +1,6 @@
 import pandas as pd
 import numpy as np
-import Session
+from Session import Session
 
 class AnalyseurHabitudes:
     def __init__(self, collection, seuil_minutes=30):
@@ -31,7 +31,7 @@ class AnalyseurHabitudes:
             "ecoutes": ecoutes
         })
 
-    def matrice_jour_heure(self, utilisateur):     #matrice 7x24 nombre decoute
+    def matrice_jour_heure(self, utilisateur):     #matrice 7x24 nombre d'écoutes
         masque = self.df_ecoutes["utilisateur"] == utilisateur
         df_utilisateur = self.df_ecoutes[masque]
         
@@ -40,16 +40,16 @@ class AnalyseurHabitudes:
             return np.zeros((7, 24))
 
         #Créer une serie jour-heure-nb_ecoute
-        compte = df_utilisateur.groupby["jour","heure"].size()  
-        
-        matrice = np.zero((7,24))
+        compte = df_utilisateur.groupby(["jour","heure"]).size()
 
-        compte = compte.reset_index()
+        matrice = np.zeros((7,24))
+
+        compte = compte.reset_index(name="nb")
         for i in range(len(compte)):
             ligne = compte.iloc[i]
             jour = int(ligne["jour"])
             heure = int(ligne["heure"])
-            matrice[jour, heure] += ligne[0]
+            matrice[jour, heure] += ligne["nb"]
 
         # Nombre de semaines couvertes par les écoutes de l'utilisateur
         nb_jours = (df_utilisateur["date"].max() - df_utilisateur["date"].min()).days + 1
@@ -79,7 +79,7 @@ class AnalyseurHabitudes:
                     sessions.append(Session(ecoutes))
                     ecoutes = []
 
-            ecoutes.append(ligne["ecoute"])
+            ecoutes.append(ligne["ecoutes"])
             date_precedente = date
 
         # Fermer la dernière session
@@ -116,3 +116,8 @@ class AnalyseurHabitudes:
 
     def comparer(self, utilisateur_a, utilisateur_b):
         return self.statistiques(utilisateur_a), self.statistiques(utilisateur_b)
+
+    def liste_utilisateurs(self):
+        # Un nom par utilisateur, en ordre alphabétique
+        noms = self.df_ecoutes["utilisateur"].unique()
+        return sorted(noms)

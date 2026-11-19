@@ -70,7 +70,7 @@ class GestionnaireCSV:
 
     
     def exporter_statistiques(self, chemin, donnees):
-        if chemin[-4:] != ".csv":     #Enleve reste de caractere pour just garder le type de fichier
+        if chemin[-4:] != ".csv":     # Enleve reste des caracteres pour just garder le type de fichier
             print("Fichier non valide, le nom doit finir par .csv :", chemin)
             return False
 
@@ -91,7 +91,7 @@ class GestionnaireCSV:
             print("Fichier non valide, le nom doit finir par .csv")
             return False
 
-        #Change stats en bon format pour ensuite le transformer en dataframe
+        # Change stats en bon format pour ensuite le transformer en dataframe
         donnees = {}
         for cle in stats:
             donnees[cle] = [stats[cle]]
@@ -104,7 +104,7 @@ class GestionnaireCSV:
 
         df_matrice = pd.DataFrame(matrice, index = jours , columns = heures)
 
-        #Écriture dans fichier excel
+        # Écriture dans fichier excel
         try:
             df_stats.to_csv(chemin_stats, index=False)
             df_matrice.to_csv(chemin_matrice, index=True)
