@@ -1,8 +1,6 @@
 import customtkinter as ctk
-import tkinter as tk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import matplotlib.pyplot as plt
-from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from tkinter import filedialog
 from GestionnaireCSV import GestionnaireCSV
 
@@ -11,7 +9,6 @@ class PageHabitudes(ctk.CTkFrame):
 
     def __init__(self, master, analyseur):
         super().__init__(master)
-        self.master = master
         self.analyseur = analyseur
                 
         # Derniers résultats affichés nécessaires pour l'exportation CSV
@@ -47,11 +44,12 @@ class PageHabitudes(ctk.CTkFrame):
         self.option_comparer.set("Aucun")  #Initiliase la valeur de départ à Aucun
         self.option_comparer.pack(side="left", padx=5)
 
+        self.bouton_analyser = ctk.CTkButton(self.frame_controles, text="Analyser", command=self.analyser)
+        self.bouton_analyser.pack(side="left", padx=5)
+
         self.bouton_exporter = ctk.CTkButton(self.frame_controles, text="Exporter CSV", command=self.exporter)
         self.bouton_exporter.pack(side="left", padx=5)
 
-        self.bouton_analyser = ctk.CTkButton(self.frame_controles, text="Analyser", command=self.analyser)
-        self.bouton_analyser.pack(side="left", padx=5)
 
         # Message et cartes des statistiques de l'utilisateur
         self.label_message = ctk.CTkLabel(self, text="")
