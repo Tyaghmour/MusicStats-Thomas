@@ -81,7 +81,7 @@ class PageHabitudes(ctk.CTkFrame):
         self.frame_comparaison = ctk.CTkFrame(frame_graphiques)
         self.frame_comparaison.pack(side="left", fill="both", padx=5)
 
-        self.fig_comparaison = plt.Figure(figsize=(4, 3), facecolor="#2b2b2b")
+        self.fig_comparaison = plt.Figure(figsize=(6, 4), facecolor="#2b2b2b")
         self.canvas_comparaison = FigureCanvasTkAgg(self.fig_comparaison, master=self.frame_comparaison)
         self.canvas_comparaison.get_tk_widget().pack(fill="both", expand=True)
 
@@ -133,13 +133,13 @@ class PageHabitudes(ctk.CTkFrame):
         ax.set_xticks(range(0, 24, 3))
         ax.set_xticklabels([f"{h}h" for h in range(0, 24, 3)])
 
-        ax.set_title(f"Habitudes d'écoute de {nom} (UTC)", color="white")
-        ax.set_xlabel("Heure (UTC)", color="white")
-        ax.tick_params(colors="white")
+        ax.set_title(f"Habitudes d'écoute de {nom} (UTC)", color="white", fontsize=18)
+        ax.set_xlabel("Heure (UTC)", color="white", fontsize=16)
+        ax.tick_params(colors="white", labelsize=14)
 
         barre = self.fig_heatmap.colorbar(image, ax=ax)
-        barre.set_label("Écoutes moyennes par semaine", color="white")
-        barre.ax.tick_params(colors="white")
+        barre.set_label("Écoutes moyennes par semaine", color="white", fontsize=15)
+        barre.ax.tick_params(colors="white", labelsize=13)
 
         # Affiche le nouveau graphique dans la page
         self.canvas_heatmap.draw()
@@ -205,15 +205,15 @@ class PageHabitudes(ctk.CTkFrame):
             ax.set_facecolor("#2b2b2b")
             barres = ax.bar([0, 1], [stats_a[cle], stats_b[cle]], color=["blue", "orange"])
 
-            ax.set_title(titre, color="white", fontsize=9)
+            ax.set_title(titre, color="white", fontsize=14, x=0.4)  # x=0.4, un peu à gauche du centre
             ax.set_xticks([])
-            ax.tick_params(colors="white", labelsize=8)
+            ax.tick_params(colors="white", labelsize=13)
             for bord in ax.spines.values():
                 bord.set_visible(False)
 
         # Légende, quelle couleur correspond à quel utilisateur
         self.fig_comparaison.legend([barres[0], barres[1]], [nom_a, nom_b], loc="lower center", ncol=2,
-                                    frameon=False, labelcolor="white")
+                                    frameon=False, labelcolor="white", fontsize=14)
         self.fig_comparaison.tight_layout(rect=[0, 0.1, 1, 1])
         self.canvas_comparaison.draw()
 
